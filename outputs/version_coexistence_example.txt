@@ -1,0 +1,5 @@
+VERSION COEXISTENCE — COMPONENT 1
+
+- FW-A-01 | Baseline | Release date: 2024-02-01 | Status: Active
+- FW-A-02 | Minor | Release date: 2024-03-10 | Status: Active
+- FW-B-01 | Major | Release date: 2024-04-20 | Status: Deprecated

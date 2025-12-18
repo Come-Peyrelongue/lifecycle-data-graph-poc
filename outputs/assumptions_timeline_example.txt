@@ -1,0 +1,6 @@
+SUSTAINABILITY ASSUMPTIONS — TIMELINE
+
+- Electricity Emission Factor | Value: 0.42 | Source: Internal Assumption v1 | Valid from: 2023-01-01
+- Air Freight Emission Factor | Value: 1.1 | Source: DEFRA 2023 | Valid from: 2023-01-01
+- Sea Freight Emission Factor | Value: 0.15 | Source: DEFRA 2023 | Valid from: 2023-01-01
+- Electricity Emission Factor | Value: 0.38 | Source: Updated Supplier Data | Valid from: 2024-03-01

@@ -1,0 +1,4 @@
+LIFECYCLE TRACE — COMPONENT VERSION 101
+
+1. Manufacturing | 2024-02-05 | Process ID: 201 | Location: Factory UK
+2. Transport | 2024-02-18 | Process ID: 203 | Location: UK to Bahrain
