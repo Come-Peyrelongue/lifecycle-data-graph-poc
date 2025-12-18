@@ -1,0 +1,30 @@
+[
+  {
+    "factor_id": 301,
+    "factor_type": "Electricity Emission Factor",
+    "value": 0.42,
+    "source": "Internal Assumption v1",
+    "validity_period": "2023-01-01"
+  },
+  {
+    "factor_id": 302,
+    "factor_type": "Electricity Emission Factor",
+    "value": 0.38,
+    "source": "Updated Supplier Data",
+    "validity_period": "2024-03-01"
+  },
+  {
+    "factor_id": 303,
+    "factor_type": "Air Freight Emission Factor",
+    "value": 1.10,
+    "source": "DEFRA 2023",
+    "validity_period": "2023-01-01"
+  },
+  {
+    "factor_id": 304,
+    "factor_type": "Sea Freight Emission Factor",
+    "value": 0.15,
+    "source": "DEFRA 2023",
+    "validity_period": "2023-01-01"
+  }
+]

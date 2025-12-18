@@ -1,0 +1,26 @@
+[
+  {
+    "version_id": 101,
+    "component_id": 1,
+    "revision_label": "FW-A-01",
+    "change_type": "Baseline",
+    "release_date": "2024-02-01",
+    "status": "Active"
+  },
+  {
+    "version_id": 102,
+    "component_id": 1,
+    "revision_label": "FW-A-02",
+    "change_type": "Minor",
+    "release_date": "2024-03-10",
+    "status": "Active"
+  },
+  {
+    "version_id": 103,
+    "component_id": 1,
+    "revision_label": "FW-B-01",
+    "change_type": "Major",
+    "release_date": "2024-04-20",
+    "status": "Deprecated"
+  }
+]

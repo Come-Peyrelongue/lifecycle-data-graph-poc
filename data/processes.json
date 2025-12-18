@@ -1,0 +1,26 @@
+[
+  {
+    "process_id": 201,
+    "process_type": "Manufacturing",
+    "name": "Autoclave Curing",
+    "intensity_level": 0.85
+  },
+  {
+    "process_id": 202,
+    "process_type": "Manufacturing",
+    "name": "CNC Machining",
+    "intensity_level": 0.65
+  },
+  {
+    "process_id": 203,
+    "process_type": "Transport",
+    "name": "Air Freight",
+    "intensity_level": 0.95
+  },
+  {
+    "process_id": 204,
+    "process_type": "Transport",
+    "name": "Sea Freight",
+    "intensity_level": 0.35
+  }
+]
