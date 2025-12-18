@@ -1,8 +1,11 @@
+from pathlib import Path
 from build_graph import build_lifecycle_graph
 
+OUTPUTS_DIR = Path(__file__).resolve().parent.parent / "outputs"
+OUTPUTS_DIR.mkdir(exist_ok=True)
 
-def lifecycle_trace(graph, version_id):
-    """Return ordered lifecycle events for a component version."""
+
+def generate_lifecycle_trace(graph, version_id):
     version_node = f"version_{version_id}"
     events = []
 
@@ -10,44 +13,80 @@ def lifecycle_trace(graph, version_id):
         if graph.nodes[successor]["type"] == "LifecycleEvent":
             events.append(graph.nodes[successor])
 
-    return sorted(events, key=lambda e: e["event_date"])
+    events = sorted(events, key=lambda e: e["event_date"])
+
+    output = []
+    output.append(f"LIFECYCLE TRACE — COMPONENT VERSION {version_id}\n")
+
+    for idx, e in enumerate(events, start=1):
+        output.append(
+            f"{idx}. {e['event_type']} | {e['event_date']} | "
+            f"Process ID: {e['process_id']} | Location: {e['location']}"
+        )
+
+    return "\n".join(output)
 
 
-def versions_coexistence(graph, component_id):
-    """Return all versions belonging to a component."""
+def generate_version_coexistence(graph, component_id):
     component_node = f"component_{component_id}"
     versions = []
 
     for successor in graph.successors(component_node):
         versions.append(graph.nodes[successor])
 
-    return versions
+    output = []
+    output.append(f"VERSION COEXISTENCE — COMPONENT {component_id}\n")
+
+    for v in versions:
+        output.append(
+            f"- {v['revision_label']} | {v['change_type']} | "
+            f"Release date: {v['release_date']} | Status: {v['status']}"
+        )
+
+    return "\n".join(output)
 
 
-def assumptions_timeline(graph):
-    """Return sustainability factors ordered by validity period."""
+def generate_assumptions_timeline(graph):
     factors = [
-        node for node, data in graph.nodes(data=True)
+        graph.nodes[n] for n, data in graph.nodes(data=True)
         if data.get("type") == "SustainabilityFactor"
     ]
 
-    return sorted(
-        (graph.nodes[f] for f in factors),
-        key=lambda x: x["validity_period"]
-    )
+    factors = sorted(factors, key=lambda f: f["validity_period"])
+
+    output = []
+    output.append("SUSTAINABILITY ASSUMPTIONS — TIMELINE\n")
+
+    for f in factors:
+        output.append(
+            f"- {f['factor_type']} | Value: {f['value']} | "
+            f"Source: {f['source']} | Valid from: {f['validity_period']}"
+        )
+
+    return "\n".join(output)
+
+
+def write_output(filename, content):
+    with open(OUTPUTS_DIR / filename, "w", encoding="utf-8") as f:
+        f.write(content)
 
 
 if __name__ == "__main__":
-    G = build_lifecycle_graph()
+    graph = build_lifecycle_graph()
 
-    print("\nLifecycle trace for FW version 101:")
-    for event in lifecycle_trace(G, 101):
-        print(event)
+    write_output(
+        "lifecycle_trace_example.txt",
+        generate_lifecycle_trace(graph, version_id=101)
+    )
 
-    print("\nVersions for component 1:")
-    for v in versions_coexistence(G, 1):
-        print(v)
+    write_output(
+        "version_coexistence_example.txt",
+        generate_version_coexistence(graph, component_id=1)
+    )
 
-    print("\nSustainability assumptions timeline:")
-    for f in assumptions_timeline(G):
-        print(f)
+    write_output(
+        "assumptions_timeline_example.txt",
+        generate_assumptions_timeline(graph)
+    )
+
+    print("Outputs generated successfully.")
